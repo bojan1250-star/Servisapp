@@ -11,6 +11,7 @@ interface Props {
 
 const STATUS_COLORS: Record<string, string> = {
   'Nova':                 'text-orange-400',
+  'Dijagnostika':         'text-indigo-400',
   'Čeka se dio':          'text-yellow-400',
   'Čeka se dostava':      'text-orange-300',
   'Čeka se knjižno':      'text-purple-400',

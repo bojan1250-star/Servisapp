@@ -14,6 +14,7 @@ interface Props {
 const PAGE_SIZE = 10;
 
 const STATUS_COLORS: Record<ComplaintStatus, string> = {
+  'Dijagnostika':         'text-indigo-400',
   'Nova':                 'text-gray-300',
   'Čeka se dio':          'text-yellow-400',
   'Čeka se dostava':      'text-orange-300',
@@ -26,6 +27,7 @@ const STATUS_COLORS: Record<ComplaintStatus, string> = {
 };
 
 const STATUS_ICONS: Record<ComplaintStatus, string> = {
+  'Dijagnostika':         '🔍',
   'Nova':                 '🆕',
   'Čeka se dio':          '🔩',
   'Čeka se dostava':      '🚚',
@@ -80,6 +82,7 @@ const ComplaintsTable: React.FC<Props> = ({ complaints, isServiser, onStatusChan
             className="text-xs bg-gray-700 border border-gray-600 rounded px-2 py-1 text-white focus:outline-none focus:border-orange-500"
           >
             <option value="">Svi statusi</option>
+            <option value="Dijagnostika">🔍 Dijagnostika</option>
             <option value="Nova">🆕 Nova</option>
             <option value="Čeka se dio">🔩 Čeka se dio</option>
             <option value="Čeka se dostava">🚚 Čeka se dostava</option>
@@ -144,6 +147,7 @@ const ComplaintsTable: React.FC<Props> = ({ complaints, isServiser, onStatusChan
                     onChange={e => onStatusChange(c.id, e.target.value as ComplaintStatus)}
                     className="text-[11px] rounded p-1 bg-gray-700 text-white border border-gray-600"
                   >
+                    <option value="Dijagnostika">🔍 Dijagnostika</option>
                     <option value="Nova">🆕 Nova</option>
                     <option value="Čeka se dio">🔩 Čeka se dio</option>
                     <option value="Čeka se dostava">🚚 Čeka se dostava</option>

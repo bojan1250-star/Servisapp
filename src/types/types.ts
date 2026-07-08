@@ -79,6 +79,7 @@ export interface RepairPart {
 }
 
 export type ComplaintStatus =
+  | 'Dijagnostika'
   | 'Nova'
   | 'Čeka se dio'
   | 'Čeka se dostava'

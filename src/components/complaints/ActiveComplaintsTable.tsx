@@ -69,7 +69,7 @@ const ActiveComplaintsTable: React.FC<Props> = ({ complaints, isServiser, canMan
     });
 
   const active = complaints
-    .filter(c => c.status === 'Nova' || c.status === 'Čeka se dio' || c.status === 'Čeka se dostava' || c.status === 'Čeka se knjižno')
+    .filter(c => c.status === 'Dijagnostika' || c.status === 'Nova' || c.status === 'Čeka se dio' || c.status === 'Čeka se dostava' || c.status === 'Čeka se knjižno')
     .slice()
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
@@ -151,6 +151,7 @@ const ActiveComplaintsTable: React.FC<Props> = ({ complaints, isServiser, canMan
                       onChange={e => onStatusChange(c.id, e.target.value as ComplaintStatus)}
                       className="text-[11px] rounded p-1 bg-gray-700 text-white border border-gray-600"
                     >
+                      <option value="Dijagnostika">🔍 Dijagnostika</option>
                       <option value="Čeka se dio">🔩 Čeka se dio</option>
                       <option value="Čeka se dostava">🚚 Čeka se dostava</option>
                       <option value="Čeka se knjižno">📄 Čeka se knjižno</option>
