@@ -1,0 +1,120 @@
+import React from 'react';
+import type { Repair, Profile } from '@/types/types';
+import { printRevers, formatDate } from '@/lib/print';
+
+interface Props {
+  repair: Repair | null;
+  isServiser: boolean;
+  profilesMap: Record<string, Profile>;
+  onClose: () => void;
+}
+
+const ViewOrderModal: React.FC<Props> = ({ repair, isServiser, profilesMap, onClose }) => {
+  if (!repair) return null;
+
+  const isFinished = repair.status === 'Završeno' || repair.status === 'Preuzeto';
+  const closedByName = repair.closed_by ? (profilesMap[repair.closed_by]?.full_name ?? '—') : null;
+  const createdByName = repair.created_by ? (profilesMap[repair.created_by]?.full_name ?? '—') : null;
+
+  return (
+    <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+      <div className="bg-gray-800 border border-gray-700 p-6 rounded-xl max-w-lg w-full shadow-2xl">
+        <div className="flex justify-between items-center border-b border-gray-700 pb-3 mb-4">
+          <div className="flex items-center gap-3">
+            <h3 className="text-lg font-bold text-indigo-400">🔍 Detalji Naloga</h3>
+            <span className="text-sm font-mono bg-gray-700 px-2 py-0.5 rounded text-white font-bold">{repair.order_id}</span>
+          </div>
+          <button onClick={onClose} className="text-gray-400 hover:text-white font-bold text-xl">&times;</button>
+        </div>
+
+        <div className="space-y-4 text-sm overflow-y-auto max-h-[70vh] pr-1">
+          <div className="flex justify-between bg-gray-900/50 p-2 rounded border border-gray-700">
+            <div><span className="text-gray-400 text-xs block">STATUS NALOGA</span><span className="font-bold text-indigo-300">{repair.status}</span></div>
+            <div className="text-right"><span className="text-gray-400 text-xs block">DATUM PRIJEMA</span><span className="font-mono">{formatDate(repair.intake_date)}</span></div>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold uppercase text-gray-400 mb-1 tracking-wider border-b border-gray-700/50 pb-0.5">👤 Podaci o Klijentu</h4>
+            <div className="grid grid-cols-2 gap-2 mt-2">
+              <div><span className="text-gray-500 text-xs block">Ime i Prezime:</span><span className="font-semibold text-white">{repair.client_name}</span></div>
+              <div><span className="text-gray-500 text-xs block">Broj telefona:</span><span className="font-mono text-white">{repair.phone}</span></div>
+              <div className="col-span-2"><span className="text-gray-500 text-xs block">E-mail adresa:</span><span className="text-gray-300">{repair.email || '-'}</span></div>
+              {repair.address && <div><span className="text-gray-500 text-xs block">Adresa:</span><span className="text-gray-300">{repair.address}</span></div>}
+              {repair.branch && <div><span className="text-gray-500 text-xs block">Radnja:</span><span className="text-indigo-300 font-semibold">{repair.branch}</span></div>}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold uppercase text-gray-400 mb-1 tracking-wider border-b border-gray-700/50 pb-0.5">🎮 Podaci o Uređaju</h4>
+            <div className="grid grid-cols-2 gap-2 mt-2">
+              <div><span className="text-gray-500 text-xs block">Uređaj / Model:</span><span className="font-semibold text-indigo-300">{repair.device_model}</span></div>
+              <div><span className="text-gray-500 text-xs block">Serijski Broj (SN):</span><span className="font-mono text-yellow-400 font-bold">{repair.serial_number}</span></div>
+              {repair.accessories && <div className="col-span-2"><span className="text-gray-500 text-xs block">Prateća oprema:</span><span className="text-gray-300">{repair.accessories}</span></div>}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h4 className="text-xs font-bold uppercase text-gray-400 mb-1 tracking-wider border-b border-gray-700/50 pb-0.5">🔧 Servisna Istorija</h4>
+            <div className="bg-gray-900/40 p-2 rounded border border-gray-700/60">
+              <span className="text-red-400 text-xs font-bold block">⚠️ Prijavljeni kvar:</span>
+              <p className="text-gray-200 text-xs whitespace-pre-wrap mt-0.5">{repair.fault_description}</p>
+            </div>
+            {repair.intake_note && (
+              <div className="bg-gray-900/40 p-2 rounded border border-indigo-700/40">
+                <span className="text-indigo-300 text-xs font-bold block">📝 Napomena pri prijemu:</span>
+                <p className="text-gray-200 text-xs whitespace-pre-wrap mt-0.5">{repair.intake_note}</p>
+              </div>
+            )}
+            <div className="bg-gray-900/40 p-2 rounded border border-gray-700/60">
+              <span className="text-green-400 text-xs font-bold block">🛠️ Urađeno / Napomena servisa:</span>
+              <p className="text-gray-200 text-xs whitespace-pre-wrap mt-0.5">{repair.work_notes || '-'}</p>
+            </div>
+          </div>
+
+          {/* Internal: who created and who closed — visible only to serviser/super_admin */}
+          {isServiser && (
+            <div className="bg-gray-900/50 p-2 rounded border border-gray-700/50 space-y-1">
+              <h4 className="text-[10px] font-bold uppercase text-gray-500 tracking-wider mb-1">🔒 Interno</h4>
+              <div className="flex justify-between text-xs">
+                <span className="text-gray-500">Nalog kreirao:</span>
+                <span className="text-gray-300 font-semibold">{createdByName ?? '—'}</span>
+              </div>
+              {closedByName && (
+                <div className="flex justify-between text-xs">
+                  <span className="text-gray-500">Popravku završio:</span>
+                  <span className="text-emerald-400 font-semibold">✅ {closedByName}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {isServiser && isFinished && (
+            <div className="grid grid-cols-2 gap-2 bg-gray-900 p-3 rounded border border-gray-700">
+              <div>
+                <span className="font-bold text-amber-400 text-xs block">Cijena dijelova (Interno):</span>
+                <span className="text-lg font-black text-amber-400">{Number(repair.parts_cost).toFixed(2)} €</span>
+              </div>
+              <div className="text-right">
+                <span className="font-bold text-gray-300 text-xs block">Konačna cijena servisa:</span>
+                <span className="text-xl font-black text-green-400">{Number(repair.customer_price).toFixed(2)} €</span>
+              </div>
+            </div>
+          )}
+          {!isServiser && isFinished && (
+            <div className="bg-gray-900 p-3 rounded border border-gray-700 text-right">
+              <span className="font-bold text-gray-300 text-xs block">Cijena servisa:</span>
+              <span className="text-xl font-black text-green-400">{Number(repair.customer_price).toFixed(2)} €</span>
+            </div>
+          )}
+        </div>
+
+        <div className="flex justify-end gap-2 pt-4 border-t border-gray-700 mt-4">
+          <button onClick={() => void printRevers(repair)} className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded font-semibold text-xs transition flex items-center gap-1">🖨️ Štampaj Revers</button>
+          <button onClick={onClose} className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded font-semibold text-xs text-white transition">Zatvori prozor</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ViewOrderModal;

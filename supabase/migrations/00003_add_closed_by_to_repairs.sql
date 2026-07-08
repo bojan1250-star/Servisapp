@@ -1,0 +1,1 @@
+ALTER TABLE repairs ADD COLUMN IF NOT EXISTS closed_by uuid REFERENCES profiles(id) ON DELETE SET NULL;
