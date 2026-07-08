@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { Complaint, Profile } from '@/types/types';
-import { formatDate } from '@/lib/print';
+import { formatDate, printComplaintRevers } from '@/lib/print';
 
 interface Props {
   complaints: Complaint[];
@@ -116,6 +116,7 @@ const ArchiveComplaintsTable: React.FC<Props> = ({ complaints, isServiser, canMa
                 </td>
                 {canManage && (
                   <td className="p-2 text-right whitespace-nowrap space-x-1">
+                    <button onClick={() => printComplaintRevers(c)} className="bg-gray-700 hover:bg-gray-600 text-gray-200 px-2 py-1 rounded text-[10px]">🖨️ Revers</button>
                     <button onClick={() => onView(c)} className="bg-indigo-900/60 hover:bg-indigo-800 text-indigo-200 px-2 py-1 rounded text-[10px]">👁️</button>
                     {canDelete && <button onClick={() => onDelete(c.id)} className="bg-red-900/60 hover:bg-red-800 text-red-300 px-2 py-1 rounded text-[10px]">🗑️</button>}
                   </td>
