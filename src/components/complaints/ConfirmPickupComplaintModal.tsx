@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Complaint } from '@/types/types';
-import { formatDate } from '@/lib/print';
+import { formatDate, printComplaintRevers } from '@/lib/print';
 
 interface Props {
   complaint: Complaint | null;
@@ -56,7 +56,7 @@ const ConfirmPickupComplaintModal: React.FC<Props> = ({ complaint, onClose, onCo
             className="flex-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded font-semibold text-sm transition">
             Odustani
           </button>
-          <button onClick={() => { onConfirm(complaint.id); onClose(); }}
+          <button onClick={() => { printComplaintRevers(complaint); onConfirm(complaint.id); onClose(); }}
             className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-500 rounded font-bold text-sm text-white transition shadow">
             ✅ Potvrdi Preuzimanje
           </button>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Complaint, ComplaintStatus } from '@/types/types';
+import { printComplaintRevers } from '@/lib/print';
 
 interface Props {
   complaint: Complaint | null;
@@ -19,6 +20,7 @@ const CloseComplaintModal: React.FC<Props> = ({ complaint, userId, onClose, onSu
     e.preventDefault();
     setLoading(true);
     await onSubmit(complaint.id, status, notes, userId);
+    printComplaintRevers({ ...complaint, status, resolution_notes: notes });
     setLoading(false);
     onClose();
   };
