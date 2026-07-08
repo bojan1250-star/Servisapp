@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { Complaint } from '@/types/types';
-import { formatDate, printComplaintRevers } from '@/lib/print';
+import { formatDate } from '@/lib/print';
 
 interface Props {
   complaints: Complaint[];
@@ -110,7 +110,7 @@ const FinishedComplaintsTable: React.FC<Props> = ({ complaints, isServiser, canM
               {canManage && (
                 <td className="p-2 text-right whitespace-nowrap space-x-1">
                   <button
-                    onClick={() => { printComplaintRevers(c); onPickup(c); }}
+                    onClick={() => onPickup(c)}
                     className="bg-green-600 hover:bg-green-500 text-white font-bold px-2 py-1 rounded shadow text-[11px]">
                     ✅ Preuzeto
                   </button>
